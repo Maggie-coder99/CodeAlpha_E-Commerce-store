@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed — ShopEase{% endblock %}
+{% block content %}
+<section class="wrap success-wrap"><div class="success-card"><span class="success-icon">✓</span><span class="eyebrow">IT’S OFFICIAL</span><h1>Good things are <em>on their way.</em></h1><p>Thanks, {{ order.full_name }}! Your order has been placed and we can’t wait for it to reach you.</p><div class="success-order"><span>Order number</span><strong>#{{ order.pk }}</strong><span>Order total</span><strong>₹{{ order.total_amount|floatformat:2 }}</strong></div><a class="button button-dark" href="{% url 'orders' %}">View my orders <span>→</span></a></div></section>
+{% endblock %}

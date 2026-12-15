@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ShopEase — everything you love, all in one place.">
+  <title>{% block title %}ShopEase — Everything you love{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body>
+  <div class="announcement">A little joy in every delivery <span>✦</span> Free shipping on orders over ₹1,999</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="ShopEase home"><span class="brand-mark">s</span><span>ShopEase<small>EVERYTHING YOU LOVE</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'product_list' %}">Products</a>
+        {% if user.is_authenticated %}<a href="{% url 'orders' %}">My Orders</a>{% endif %}
+      </nav>
+      <form class="header-search" action="{% url 'product_list' %}" method="get" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" name="q" placeholder="Search something lovely..." value="{{ request.GET.q|default:'' }}" aria-label="Search products">
+        <button type="submit" aria-label="Submit search">↵</button>
+      </form>
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          <span class="welcome-user">Hi, {{ user.username }}</span>
+          <form action="{% url 'logout' %}" method="post" class="inline-form">{% csrf_token %}<button class="text-button" type="submit">Logout</button></form>
+        {% else %}
+          <a class="login-link" href="{% url 'login' %}">Login</a>
+          <a class="register-link" href="{% url 'register' %}">Join us</a>
+        {% endif %}
+        <a class="cart-link" href="{% url 'cart' %}" aria-label="Shopping cart">Bag <span>{{ cart_item_count }}</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="messages wrap" aria-live="polite">
+        {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}<button type="button" class="message-close" aria-label="Dismiss message">×</button></div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main wrap">
+      <div class="footer-brand"><a class="brand brand-light" href="{% url 'home' %}"><span class="brand-mark">s</span><span>ShopEase<small>EVERYTHING YOU LOVE</small></span></a><p>Thoughtful finds, everyday favourites, and a little joy in every delivery.</p></div>
+      <div><h3>Explore</h3><a href="{% url 'product_list' %}">All products</a><a href="{% url 'home' %}#categories">Categories</a>{% if user.is_authenticated %}<a href="{% url 'orders' %}">My orders</a>{% endif %}</div>
+      <div><h3>Need a hand?</h3><a href="mailto:hello@shopease.example">hello@shopease.example</a><span>Mon–Sat, 9am–6pm IST</span><span>Made for happy shopping in India.</span></div>
+    </div>
+    <div class="footer-bottom wrap"><span>© {% now "Y" %} ShopEase. Made with care.</span><span>Secure checkout · Easy browsing · Everyday delights</span></div>
+  </footer>
+</body>
+</html>

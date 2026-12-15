@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout — ShopEase{% endblock %}
+{% block content %}
+<section class="page-banner compact-banner"><div class="wrap"><span class="eyebrow">ALMOST YOURS</span><h1>Let’s get it <em>to you.</em></h1></div></section>
+<section class="wrap checkout-layout">
+  <form method="post" class="form-card checkout-form" novalidate>{% csrf_token %}<h2>Delivery details</h2><p>Where should we send your good finds?</p>
+    {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>{% endfor %}
+    <button class="button button-dark button-full" type="submit">Place your order <span>↗</span></button><span class="secure-note">♡ No payment is collected in this demo checkout.</span>
+  </form>
+  <aside class="summary-card checkout-summary"><h2>In your bag</h2>{% for line in lines %}<div class="checkout-line"><span>{{ line.quantity }} × {{ line.product.name }}</span><strong>₹{{ line.line_total|floatformat:2 }}</strong></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div></aside>
+</section>
+{% endblock %}

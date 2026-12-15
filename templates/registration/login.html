@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Login — ShopEase{% endblock %}
+{% block content %}
+<section class="auth-wrap wrap"><div class="auth-art"><span class="auth-spark">♡</span><span class="eyebrow">WELCOME BACK</span><h1>Your happy place<br>is <em>right here.</em></h1><p>Log in to check out, revisit your orders, and keep shopping.</p></div><form method="post" class="form-card auth-card">{% csrf_token %}<span class="eyebrow">GOOD TO SEE YOU</span><h2>Welcome back</h2><p>Sign in to your ShopEase account.</p>{% if form.errors %}<div class="form-errors">Your username or password wasn’t recognised. Please try again.</div>{% endif %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>{% endfor %}<button type="submit" class="button button-dark button-full">Log in <span>↗</span></button><div class="auth-switch">New to ShopEase? <a href="{% url 'register' %}">Create an account</a></div></form></section>
+{% endblock %}

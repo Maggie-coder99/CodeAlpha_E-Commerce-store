@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Shop products — ShopEase{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="wrap"><span class="eyebrow">THE SHOP</span><h1>Find your <em>favourite.</em></h1><p>Good things for everyday life, all in one place.</p></div></section>
+<section class="wrap listing-layout">
+  <aside class="filter-panel"><h2>Categories</h2><a class="{% if not selected_category %}filter-active{% endif %}" href="{% url 'product_list' %}">All products</a>{% for category in categories %}<a class="{% if selected_category == category.slug %}filter-active{% endif %}" href="{% url 'product_list' %}?category={{ category.slug }}">{{ category.name }}</a>{% endfor %}</aside>
+  <div class="listing-content"><div class="listing-heading"><p>{% if query %}Results for “{{ query }}”{% elif selected_category %}{{ selected_category|title }}{% else %}All the lovely things{% endif %}</p><span>{{ products|length }} item{{ products|length|pluralize }}</span></div>
+    <div class="product-grid">{% for product in products %}{% include "store/_product_card.html" %}{% empty %}<div class="empty-state"><span>✿</span><h2>No matches just yet</h2><p>Try a different search or explore all of our finds.</p><a class="button button-dark" href="{% url 'product_list' %}">See all products</a></div>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

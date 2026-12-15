@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="Headphones product illustration">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eadfff"/><stop offset="1" stop-color="#d8c8ff"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#9272e7"/><stop offset="1" stop-color="#6146c7"/></linearGradient></defs>
+  <rect width="640" height="560" rx="36" fill="url(#bg)"/><circle cx="505" cy="106" r="52" fill="#ffe18b"/><circle cx="123" cy="431" r="76" fill="#ffd9e5"/>
+  <ellipse cx="327" cy="444" rx="194" ry="25" fill="#9e8bc5" opacity=".22"/>
+  <path d="M183 310v-61c0-91 61-157 141-157s141 66 141 157v61" fill="none" stroke="#463776" stroke-width="42" stroke-linecap="round"/>
+  <path d="M190 295v93c0 21 17 38 38 38h22V284h-28c-18 0-32 12-32 11Z" fill="url(#cup)"/>
+  <path d="M450 295v93c0 21-17 38-38 38h-22V284h28c18 0 32 12 32 11Z" fill="url(#cup)"/>
+  <rect x="213" y="303" width="21" height="95" rx="10" fill="#c6b5ff"/><rect x="406" y="303" width="21" height="95" rx="10" fill="#c6b5ff"/>
+  <path d="M288 213c18-14 40-20 62-19" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+  <path d="m122 200 11-27 11 27 27 11-27 11-11 27-11-27-27-11z" fill="#fff" opacity=".8"/>
+</svg>

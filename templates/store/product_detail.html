@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} — ShopEase{% endblock %}
+{% block content %}
+<div class="wrap breadcrumbs"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'product_list' %}">Shop</a><span>/</span><span>{{ product.name }}</span></div>
+<section class="wrap detail-layout">
+  <div class="detail-image">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<img src="{% static 'images/' %}{{ product.category.slug }}.svg" alt="{{ product.name }}">{% endif %}</div>
+  <div class="detail-copy"><span class="eyebrow">{{ product.category.name }}</span><h1>{{ product.name }}</h1><div class="detail-price">₹{{ product.price|floatformat:2 }}</div><p>{{ product.description }}</p><div class="stock-note {% if not product.availability or product.stock == 0 %}out-of-stock{% endif %}"><span></span>{% if product.stock and product.availability %}{{ product.stock }} in stock — ready to make someone happy{% else %}Currently unavailable{% endif %}</div>
+    {% if product.stock > 0 and product.availability %}<form action="{% url 'add_to_cart' product.pk %}" method="post" class="detail-cart-form">{% csrf_token %}<label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1" required><button class="button button-dark" type="submit">Add to bag <span>↗</span></button></form>{% else %}<button class="button button-disabled" disabled>Out of stock</button>{% endif %}
+    <div class="detail-promises"><span>♡ Thoughtful picks</span><span>↗ Easy ordering</span><span>✳ Made for everyday</span></div>
+  </div>
+</section>
+{% endblock %}

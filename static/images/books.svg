@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="Books product illustration">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e6edff"/><stop offset="1" stop-color="#d4e0ff"/></linearGradient></defs>
+  <rect width="640" height="560" rx="36" fill="url(#bg)"/><circle cx="506" cy="105" r="54" fill="#ffe393"/><circle cx="124" cy="442" r="74" fill="#bacaf1"/>
+  <ellipse cx="319" cy="454" rx="183" ry="22" fill="#7288bd" opacity=".2"/>
+  <g transform="rotate(-8 320 320)"><rect x="171" y="252" width="298" height="176" rx="13" fill="#f5c46e"/><rect x="183" y="264" width="276" height="152" rx="7" fill="#fff9e9"/><path d="M223 292h197M223 311h155M223 352h190M223 371h144" stroke="#d6cbb0" stroke-width="7" stroke-linecap="round"/><rect x="171" y="252" width="27" height="176" rx="10" fill="#d59d48"/></g>
+  <g transform="rotate(8 320 250)"><rect x="204" y="133" width="240" height="156" rx="14" fill="#8b71d3"/><rect x="217" y="146" width="214" height="130" rx="7" fill="#a28ae1"/><path d="M259 170h130M259 191h98" stroke="#d6cbf7" stroke-width="7" stroke-linecap="round"/><path d="M256 229c27-32 65-32 92 0-27 24-65 24-92 0z" fill="#ffe28d"/><circle cx="302" cy="226" r="9" fill="#fff"/></g>
+  <path d="m502 203 8-20 8 20 20 8-20 8-8 20-8-20-20-8z" fill="#fff" opacity=".9"/>
+</svg>

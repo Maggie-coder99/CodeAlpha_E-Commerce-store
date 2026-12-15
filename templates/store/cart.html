@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Your bag — ShopEase{% endblock %}
+{% block content %}
+<section class="page-banner compact-banner"><div class="wrap"><span class="eyebrow">YOUR GOOD FINDS</span><h1>Your <em>shopping bag.</em></h1></div></section>
+<section class="wrap cart-layout">
+  {% if lines %}
+  <div class="cart-items">{% for line in lines %}<article class="cart-item">
+    <a class="cart-thumb" href="{% url 'product_detail' line.product.slug %}">{% if line.product.image %}<img src="{{ line.product.image.url }}" alt="{{ line.product.name }}">{% else %}<img src="{% static 'images/' %}{{ line.product.category.slug }}.svg" alt="{{ line.product.name }}">{% endif %}</a>
+    <div class="cart-item-info"><span>{{ line.product.category.name }}</span><a href="{% url 'product_detail' line.product.slug %}"><h2>{{ line.product.name }}</h2></a><strong>₹{{ line.product.price|floatformat:2 }}</strong></div>
+    <form class="cart-quantity-form" action="{% url 'update_cart' line.product.pk %}" method="post">{% csrf_token %}<label for="qty-{{ line.product.pk }}">Qty</label><input id="qty-{{ line.product.pk }}" type="number" name="quantity" min="0" max="{{ line.product.stock }}" value="{{ line.quantity }}"><button type="submit" class="small-submit">Update</button></form>
+    <div class="cart-line-total">₹{{ line.line_total|floatformat:2 }}<form action="{% url 'remove_from_cart' line.product.pk %}" method="post">{% csrf_token %}<button type="submit" class="remove-link">Remove</button></form></div>
+  </article>{% endfor %}<a class="subtle-link continue-shopping" href="{% url 'product_list' %}">← Keep browsing</a></div>
+  <aside class="summary-card"><h2>Your summary</h2><div class="summary-row"><span>Subtotal</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div><div class="summary-row"><span>Delivery</span><span class="free-label">Calculated at checkout</span></div><div class="summary-total"><span>Total</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div><p class="summary-note">Shipping is free on orders over ₹1,999.</p><a class="button button-dark button-full" href="{% url 'checkout' %}">Continue to checkout <span>→</span></a><div class="secure-note">♡ Secure, simple checkout</div></aside>
+  {% else %}<div class="empty-state cart-empty"><span>♡</span><h2>Your bag is taking a little break.</h2><p>It’s a lovely day to find something you’ll love.</p><a class="button button-dark" href="{% url 'product_list' %}">Explore the shop <span>↗</span></a></div>{% endif %}
+</section>
+{% endblock %}

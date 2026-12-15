@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="Home and living product illustration">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e4f2e9"/><stop offset="1" stop-color="#cbe8d6"/></linearGradient></defs>
+  <rect width="640" height="560" rx="36" fill="url(#bg)"/><circle cx="504" cy="108" r="53" fill="#fff0c4"/><circle cx="119" cy="442" r="72" fill="#acd5bd"/>
+  <ellipse cx="320" cy="453" rx="172" ry="23" fill="#58876b" opacity=".18"/>
+  <path d="M319 315c-38-48-18-117 32-151 8 54-4 93-32 151ZM309 298c-12-66-72-93-126-75 31 48 69 70 126 75ZM332 291c17-52 70-68 116-45-24 39-60 55-116 45ZM317 338c-37-44-78-47-116-27 27 34 64 45 116 27Z" fill="#619a73"/>
+  <path d="M236 304h168l-23 126c-3 18-17 30-36 30h-50c-19 0-33-12-36-30z" fill="#d78c75" stroke="#b76d5d" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M250 338h140M246 359h148" stroke="#efb39e" stroke-width="8" stroke-linecap="round"/>
+  <path d="m507 206 8-20 8 20 20 8-20 8-8 20-8-20-20-8z" fill="#fff" opacity=".8"/>
+</svg>

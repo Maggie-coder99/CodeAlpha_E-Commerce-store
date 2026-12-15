@@ -1,0 +1,13 @@
+{% load static %}
+<article class="product-card">
+  <a class="product-image" href="{% url 'product_detail' product.slug %}">
+    {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<img src="{% static 'images/' %}{{ product.category.slug }}.svg" alt="{{ product.name }}" loading="lazy">{% endif %}
+    <span class="image-tag">{{ product.category.name }}</span>
+  </a>
+  <div class="product-info">
+    <a class="product-name" href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+    <div class="product-card-bottom"><strong>₹{{ product.price|floatformat:2 }}</strong>
+      <form action="{% url 'add_to_cart' product.pk %}" method="post">{% csrf_token %}<input type="hidden" name="quantity" value="1"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="add-icon" type="submit" aria-label="Add {{ product.name }} to cart">+</button></form>
+    </div>
+  </div>
+</article>

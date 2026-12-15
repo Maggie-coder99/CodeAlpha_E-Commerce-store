@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ShopEase — Everything you love, all in one place{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR HAPPY PLACE TO SHOP</span><h1>Find your next<br><em>favourite thing.</em></h1><p>Thoughtful finds for every part of your day. Good things are just a click away.</p><a class="button button-dark" href="{% url 'product_list' %}">Shop all products <span>↗</span></a><div class="hero-note"><span class="avatar-stack"><b>A</b><b>M</b><b>R</b></span><span>Loved by shoppers across India</span></div></div>
+  <div class="hero-art"><div class="hero-blob blob-one"></div><div class="hero-blob blob-two"></div><div class="hero-sticker">GOOD<br>THINGS<br>INSIDE <span>✳</span></div><div class="hero-product hero-product-main"><img src="{% static 'images/electronics.svg' %}" alt="Colourful headphones illustration"></div><div class="hero-product hero-product-small"><img src="{% static 'images/home-and-living.svg' %}" alt="Ceramic planter illustration"></div><div class="floating-note">A little treat<br>for yourself <span>♡</span></div></div>
+</section>
+
+<section class="category-section wrap" id="categories">
+  <div class="section-heading"><div><span class="eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Shop by <em>category</em></h2></div><a class="subtle-link" href="{% url 'product_list' %}">Explore all <span>→</span></a></div>
+  <div class="category-grid">
+    {% for category in categories %}<a class="category-tile category-{{ forloop.counter }}" href="{% url 'product_list' %}?category={{ category.slug }}"><span class="category-icon">{% if category.slug == "electronics" %}⌁{% elif category.slug == "fashion" %}✿{% elif category.slug == "accessories" %}◇{% elif category.slug == "home-and-living" %}⌂{% elif category.slug == "books" %}▤{% else %}✧{% endif %}</span><strong>{{ category.name }}</strong><span>Explore →</span></a>{% empty %}<p class="empty-note">Categories are being curated. Check back soon.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="product-section section-tinted">
+  <div class="wrap"><div class="section-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Little things, <em>big joy.</em></h2></div><a class="subtle-link" href="{% url 'product_list' %}">See everything <span>→</span></a></div>
+    <div class="product-grid">{% for product in featured_products %}{% include "store/_product_card.html" %}{% empty %}<p class="empty-note">Our shelves are getting ready. Add products in Django admin or run the demo data command.</p>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="latest-section wrap"><div class="section-heading"><div><span class="eyebrow">JUST ARRIVED</span><h2>Fresh on the <em>shelves.</em></h2></div><a class="subtle-link" href="{% url 'product_list' %}">Browse new finds <span>→</span></a></div><div class="product-grid">{% for product in latest_products %}{% include "store/_product_card.html" %}{% empty %}<p class="empty-note">New favourites are on their way.</p>{% endfor %}</div></section>
+
+<section class="newsletter-band"><div class="wrap newsletter-inner"><div><span class="eyebrow">GOOD THINGS, OCCASIONALLY</span><h2>Make room for <em>happy mail.</em></h2><p>New finds, little treats, and things worth knowing about.</p></div><a href="{% url 'product_list' %}" class="button button-light">Find your next favourite <span>↗</span></a></div></section>
+{% endblock %}
